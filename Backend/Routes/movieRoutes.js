@@ -1,0 +1,10 @@
+import  express  from 'express';
+import { deleteMovie, getAllMovies,  getMovieById,  postMovies, updateMovie } from '../Controller/movieController.js';
+import { verifyToken } from '../middleware/verifytoken.js';
+const router = express.Router();
+router.get('/',verifyToken, getAllMovies);
+router.post('/',verifyToken, postMovies);
+router.put('/:id',verifyToken,updateMovie);
+router.delete('/:id',verifyToken,deleteMovie);
+router.get('/:id',verifyToken,getMovieById);
+export default router;
